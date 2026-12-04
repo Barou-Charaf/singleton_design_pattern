@@ -2,7 +2,7 @@ package org.example.singleton;
 
 public class DbConnection {
 
-    private static DbConnection instance;
+    private static volatile DbConnection instance;
 
     private String userName;
     private String password;
@@ -12,12 +12,19 @@ public class DbConnection {
         this.password = password;
     }
 
-    public static DbConnection getInstance(String userName, String password) {
-        if (instance == null) {
-            instance = new DbConnection(userName, password);
-        }
+    public static synchronized  DbConnection getInstance(String userName, String password) {
+        if(instance !=null) return instance;
+        instance = new DbConnection(userName, password);
         return instance;
     }
+
+
+
+
+
+
+
+
 
     public String getUserName() {
         return userName;
